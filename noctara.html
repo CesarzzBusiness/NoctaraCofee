@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noctara — Café da Madrugada</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0a08;
+    --cream: #f5ede0;
+    --amber: #c8852a;
+    --amber-light: #e8a84a;
+    --mocha: #2a1e12;
+    --smoke: #8a7a6a;
+    --text-sm: 0.85rem;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 3rem;
+    background: linear-gradient(to bottom, rgba(13,10,8,0.95), transparent);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.12em;
+    color: var(--amber);
+  }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    color: var(--cream); opacity: 0.7;
+    text-decoration: none; font-size: var(--text-sm);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: opacity 0.3s;
+  }
+  nav ul a:hover { opacity: 1; color: var(--amber-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 2rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(200,133,42,0.12) 0%, transparent 65%),
+                radial-gradient(ellipse at 80% 20%, rgba(200,133,42,0.06) 0%, transparent 50%);
+  }
+  /* Steam animation */
+  .steam-wrap {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 300px; height: 200px; pointer-events: none;
+  }
+  .steam {
+    position: absolute; bottom: 0;
+    width: 8px; border-radius: 50%;
+    background: linear-gradient(to top, rgba(200,133,42,0.3), transparent);
+    animation: rise 3s ease-in infinite;
+    filter: blur(4px);
+  }
+  .steam:nth-child(1) { left: 40%; height: 80px; animation-delay: 0s; }
+  .steam:nth-child(2) { left: 50%; height: 100px; animation-delay: 0.8s; }
+  .steam:nth-child(3) { left: 60%; height: 70px; animation-delay: 1.5s; }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-120px) scaleX(3); }
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.5rem; display: block;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1.0;
+    font-weight: 700;
+    margin-bottom: 0.3em;
+  }
+  .hero h1 em { font-style: italic; color: var(--amber-light); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--smoke);
+    max-width: 420px; margin: 1.5rem auto 2.5rem;
+    line-height: 1.7;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--ink);
+    padding: 0.85rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--amber-light); transform: translateY(-2px); }
+
+  /* HOURS BAR */
+  .hours-bar {
+    background: var(--mocha);
+    padding: 1rem 3rem;
+    display: flex; justify-content: center; gap: 4rem;
+    align-items: center;
+    border-top: 1px solid rgba(200,133,42,0.2);
+    border-bottom: 1px solid rgba(200,133,42,0.2);
+  }
+  .hours-item { text-align: center; }
+  .hours-item span { display: block; }
+  .hours-item .day { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--smoke); }
+  .hours-item .time { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--amber-light); }
+
+  /* MENU SECTION */
+  .section { padding: 6rem 3rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: 3rem;
+    line-height: 1.15;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: rgba(200,133,42,0.1);
+    border: 1px solid rgba(200,133,42,0.1);
+    max-width: 960px;
+  }
+  .menu-item {
+    background: var(--ink);
+    padding: 2rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .menu-item:hover { background: var(--mocha); }
+  .menu-item-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+  }
+  .menu-item-price { color: var(--amber); font-size: 1rem; font-weight: 500; }
+  .menu-item-desc { font-size: 0.85rem; color: var(--smoke); line-height: 1.6; }
+  .menu-item-tag {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid rgba(200,133,42,0.4);
+    color: var(--amber);
+    border-radius: 2px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    max-width: 1000px;
+  }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-visual {
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--mocha) 0%, rgba(200,133,42,0.2) 100%);
+    border: 1px solid rgba(200,133,42,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .coffee-icon { font-size: 6rem; filter: sepia(1) saturate(2); }
+  .about-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 70%, rgba(200,133,42,0.15), transparent);
+  }
+  .about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; margin-bottom: 1.5rem; }
+  .about-text p { color: var(--smoke); line-height: 1.8; margin-bottom: 1rem; }
+
+  /* AMBIENCE */
+  .ambience { background: var(--mocha); }
+  .photos-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 700px) { .photos-row { grid-template-columns: 1fr; } }
+  .photo-block {
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(200,133,42,0.15);
+    display: flex; align-items: flex-end;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--smoke);
+    letter-spacing: 0.06em;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-block:first-child { aspect-ratio: 3/5; }
+  .photo-block::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 30%, rgba(13,10,8,0.8));
+    z-index: 0;
+  }
+  .photo-block span { position: relative; z-index: 1; }
+  .pb1 { background: linear-gradient(135deg, #1a1208, #3d2a10); }
+  .pb2 { background: linear-gradient(135deg, #120d08, #2a1a0a); }
+  .pb3 { background: linear-gradient(135deg, #1a1510, #382208); }
+
+  /* FOOTER */
+  footer {
+    background: #080604;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(200,133,42,0.15);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--amber); font-size: 1.2rem; }
+  footer p { font-size: 0.75rem; color: var(--smoke); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.75rem; color: var(--smoke); text-decoration: none; transition: color 0.3s; }
+  .footer-links a:hover { color: var(--amber-light); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">NOCTARA</div>
+  <ul>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#contato">Reservas</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="steam-wrap">
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">Est. 2019 — Bairro das Artes</span>
+    <h1>Onde a noite<br>tem <em>sabor</em></h1>
+    <p class="hero-sub">Café de origem única, grão selecionado a mão, servido das 18h à 3h. Porque o dia já foi longo demais.</p>
+    <a href="#menu" class="btn-primary">Ver o Menu</a>
+  </div>
+</section>
+
+<div class="hours-bar">
+  <div class="hours-item"><span class="day">Seg – Qui</span><span class="time">18h – 1h</span></div>
+  <div class="hours-item"><span class="day">Sex – Sáb</span><span class="time">18h – 3h</span></div>
+  <div class="hours-item"><span class="day">Domingo</span><span class="time">16h – 23h</span></div>
+</div>
+
+<section class="section" id="menu">
+  <p class="section-label">Nossas especialidades</p>
+  <h2>O que preparamos<br>para você hoje</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Noctara Noir</span>
+        <span class="menu-item-price">R$ 18</span>
+      </div>
+      <p class="menu-item-desc">Espresso duplo com infusão fria de cardamomo e finalização de espuma de baunilha defumada.</p>
+      <span class="menu-item-tag">Assinatura</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Lua de Mel</span>
+        <span class="menu-item-price">R$ 21</span>
+      </div>
+      <p class="menu-item-desc">Cold brew 24h com mel de abelha nativa, canela do Ceilão e leite de aveia artesanal.</p>
+      <span class="menu-item-tag">Sazonal</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Eclipse</span>
+        <span class="menu-item-price">R$ 24</span>
+      </div>
+      <p class="menu-item-desc">Café etíope Yirgacheffe com carvão ativado e espuma de coco — visual e sabor dramáticos.</p>
+      <span class="menu-item-tag">Popular</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Madrugada Quente</span>
+        <span class="menu-item-price">R$ 16</span>
+      </div>
+      <p class="menu-item-desc">Cappuccino clássico com grão especial do Cerrado Mineiro, torrado leve, cremoso e equilibrado.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Floresta Negra</span>
+        <span class="menu-item-price">R$ 22</span>
+      </div>
+      <p class="menu-item-desc">Espresso com calda de cereja defumada, licor de cacau e finalização de chantilly artesanal.</p>
+      <span class="menu-item-tag">Novo</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-top">
+        <span class="menu-item-name">Silêncio Dourado</span>
+        <span class="menu-item-price">R$ 19</span>
+      </div>
+      <p class="menu-item-desc">Latte com cúrcuma, gengibre fresco e mel de laranjeira — suave, aromático, sem cafeína.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sobre" style="background: #0a0805;">
+  <div class="about-grid">
+    <div class="about-visual">
+      <span class="coffee-icon">☕</span>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Nossa história</p>
+      <h2>Café como ritual,<br>não como pressa</h2>
+      <p>A Noctara nasceu de uma simples teimosia: recusar-se a servir café medíocre em horário de madrugada. Abrimos quando outros fecham porque acreditamos que as melhores conversas acontecem depois da meia-noite.</p>
+      <p>Cada grão é selecionado diretamente com pequenos produtores familiares. Nosso barista-chefe viajou por Etiópia, Guatemala e Minas Gerais para curar o menu que você experimenta hoje.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section ambience" id="ambiente">
+  <p class="section-label">O espaço</p>
+  <h2>Ambiente criado<br>para durar a noite</h2>
+  <div class="photos-row">
+    <div class="photo-block pb1"><span>Salão principal — iluminação âmbar</span></div>
+    <div class="photo-block pb2"><span>Bar de preparações especiais</span></div>
+    <div class="photo-block pb3"><span>Área de leitura e coworking</span></div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="footer-logo">NOCTARA</div>
+  <p>Rua das Artes, 442 — Funcionários<br>contato@noctara.com.br</p>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Reservas</a>
+    <a href="#">Ifood</a>
+  </div>
+</footer>
+
+</body>
+</html>
